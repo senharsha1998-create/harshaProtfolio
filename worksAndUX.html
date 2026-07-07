@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harsha Sen | Solution Oriented Creative Portfolio</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Lora:ital,wght@1,400;1,500;1,600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Smooth Pinterest Transition Effects */
+    .masonry-item {
+      transition:
+        opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform, opacity;
+    }
+
+    /* Custom Scrollbar for premium feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #faf8f5;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #ddd6fe;
+      border-radius: 20px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c084fc;
+    }
+  </style>
+</head>
+
+<body class="bg-[#FAF8F5] text-[#1c1917] antialiased overflow-x-hidden selection:bg-purple-600 selection:text-white">
+  <nav class="fixed top-0 left-0 w-full bg-white/60 backdrop-blur-xl border-b border-purple-100/30 z-50 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between h-20">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl font-black tracking-tight text-slate-900">Harsha<span
+            class="text-purple-600">.Studio</span></span>
+      </div>
+      <div class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+        <a href="/indexMain.html" class="hover:text-purple-600 transition-colors">About Us</a>
+        <a href="/indexMain.html" class="hover:text-purple-600 transition-colors">Works & UX</a>
+        <a href="/indexMain.html" class="hover:text-purple-600 transition-colors">Experience</a>
+        <a href="/skills.html" class="hover:text-purple-600 transition-colors">Skills</a>
+        <a href="/worksAndUX.html" class="text-purple-600 transition-colors">Portfolio</a>
+        <a href="/indexMain.html" class="hover:text-purple-600 transition-colors">Contact Me</a>
+      </div>
+      <div class="hidden md:block">
+        <a href="#"
+          class="bg-white border-2 border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white font-bold px-6 py-2.5 rounded-full text-sm transition-all shadow-sm">Get
+          A Quote</a>
+      </div>
+      <button id="menu-btn" class="md:hidden text-slate-700 focus:outline-none" onclick="toggleMobileMenu()">
+        <i class="fa-solid fa-bars-staggered text-2xl"></i>
+      </button>
+    </div>
+    <div id="mobile-menu"
+      class="hidden md:hidden bg-white/95 absolute top-20 left-0 w-full border-b border-slate-100 p-6 space-y-4 font-semibold shadow-lg">
+      <a href="/indexMain.html" class="block text-slate-700 hover:text-purple-600">About Us</a>
+      <a href="/indexMain.html" class="block text-slate-700 hover:text-purple-600">Works & UX</a>
+      <a href="/indexMain.html" class="block text-slate-700 hover:text-purple-600">Experience</a>
+      <a href="/skills.html" class="block text-slate-700 hover:text-purple-600">Skills</a>
+      <a href="/worksAndUX.html" class="block text-purple-600">Portfolio</a>
+      <a href="/indexMain.html" class="block text-slate-700 hover:text-purple-600">Contact Me</a>
+    </div>
+  </nav>
+
+  <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 z-10 text-slate-800">
+    <div
+      class="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-tr from-indigo-200/40 to-purple-200/40 rounded-full blur-3xl pointer-events-none -z-10">
+    </div>
+    <div
+      class="absolute bottom-1/3 right-1/4 w-96 h-96 bg-gradient-to-tr from-purple-200/30 to-pink-200/30 rounded-full blur-3xl pointer-events-none -z-10">
+    </div>
+
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span
+        class="px-4 py-1.5 text-xs font-semibold tracking-wider text-indigo-600 bg-indigo-50 border border-indigo-100 rounded-full uppercase shadow-sm">
+        Dynamic Layout
+      </span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black mt-5 mb-4 tracking-tight text-slate-900">
+        Uncropped
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500">Masonry
+          Works</span>
+      </h2>
+      <p class="text-slate-500 text-sm sm:text-base md:text-lg font-normal leading-relaxed">
+        A premium browsing experience designed around the authentic aspect
+        ratio of each visual piece.
+      </p>
+    </div>
+
+    <div class="flex justify-center mb-10">
+      <div
+        class="inline-flex p-1.5 bg-white/80 backdrop-blur-xl border border-slate-200 rounded-2xl gap-1.5 max-w-full overflow-x-auto no-scrollbar shadow-lg">
+        <button onclick="filterMasonry('all', this)"
+          class="filter-btn shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer bg-indigo-600 text-white shadow-md shadow-indigo-600/10">
+          All Projects
+        </button>
+        <button onclick="filterMasonry('logo', this)"
+          class="filter-btn shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-slate-500 hover:text-indigo-600 hover:bg-slate-50">
+          1. Logo Design
+        </button>
+        <button onclick="filterMasonry('thumbnail', this)"
+          class="filter-btn shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-slate-500 hover:text-indigo-600 hover:bg-slate-50">
+          2. Thumbnails
+        </button>
+        <button onclick="filterMasonry('poster', this)"
+          class="filter-btn shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-slate-500 hover:text-indigo-600 hover:bg-slate-50">
+          3. Posters
+        </button>
+        <button onclick="filterMasonry('youtube', this)"
+          class="filter-btn shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-slate-500 hover:text-indigo-600 hover:bg-slate-50">
+          4. YouTube Videos
+        </button>
+        <button onclick="filterMasonry('uiux', this)"
+          class="filter-btn shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer text-slate-500 hover:text-indigo-600 hover:bg-slate-50">
+          5. Other Designs
+        </button>
+      </div>
+    </div>
+
+    <div id="masonry-gallery"
+      class="columns-1 sm:columns-2 md:columns-3 lg:columns-3 gap-4 space-y-4 [column-fill:_balance] w-full mx-auto">
+      <div
+        class="masonry-item logo break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox(
+              '/images/logo1.webp',
+              'Minimalist Brand Logo',
+            )
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/logo1.webp" alt="Logo"
+            class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item logo break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox(
+              '/images/logo2.webp',
+              'SaaS Tech Logo Concept',
+            )
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/logo2.webp" alt="Logo 2" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item logo break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox(
+              '/images/logo3.webp',
+              'SaaS Tech Logo Concept',
+            )
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/logo3.webp" alt="Logo 3" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item logo break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox(
+              '/images/logo4.webp',
+              'SaaS Tech Logo Concept',
+            )
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/logo4.webp" alt="Logo 4" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+
+      <div
+        class="masonry-item logo break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox(
+              '/images/logo7.webp',
+              'SaaS Tech Logo Concept',
+            )
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/logo7.webp" alt="Logo 5" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <!----thumbling section-->
+
+      <div
+        class="masonry-item thumbnail break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox('/images/thumbling3.webp', 'SaaS Dashboard Thumbnail')
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/thumbling3.webp" alt="Thumbnail" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item thumbnail break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox('/images/thumbling.webp', 'SaaS Dashboard Thumbnail')
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/thumbling.webp" alt="Thumbnail" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item thumbnail break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox('/images/thumbling.webp', 'SaaS Dashboard Thumbnail')
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/thumbling4.webp" alt="Thumbnail" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <!----Poster section-->
+
+      <div
+        class="masonry-item poster break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox('/images/poster1.webp', 'Creative Cyberpunk Poster')
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/poster1.webp" alt="Poster" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item poster break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox('/images/poster10.webp', 'Creative Cyberpunk Poster')
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/poster10.webp" alt="Poster" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item poster break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox('/images/poster10.webp', 'Creative Cyberpunk Poster')
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/poster11.webp" alt="Poster" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item poster break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox('/images/poster5.webp', 'Creative Cyberpunk Poster')
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/poster5.webp" alt="Poster" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item poster break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox('/images/poster7.webp', 'Creative Cyberpunk Poster')
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/poster7.webp" alt="Poster" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item poster break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox('/images/poster9.webp', 'Creative Cyberpunk Poster')
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/poster9.webp" alt="Poster" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item poster break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox('/images/poster12.webp', 'Creative Cyberpunk Poster')
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/poster12.webp" alt="Poster" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item poster break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openLightbox('/images/poster8.webp', 'Creative Cyberpunk Poster')
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/poster8.webp" alt="Poster" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+      </div>
+
+      <!----Yuotube section-->
+      <div
+        class="masonry-item youtube break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openVideoLightbox(
+              'https://www.youtube.com/embed/eJzBOGXUq3A',
+              'Video Project 1',
+            )
+          ">
+        <div class="relative overflow-hidden aspect-video bg-slate-100">
+          <img src="/images/thumbling2.png" alt="Video Thumbnail" class="w-full h-full object-cover" />
+          <div
+            class="absolute inset-0 bg-slate-950/40 hover:bg-slate-950/60 transition-colors duration-300 flex items-center justify-center">
+            <div class="w-12 h-12 flex items-center justify-center rounded-full bg-white/90 text-indigo-600 shadow-2xl">
+              <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="masonry-item youtube break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openVideoLightbox(
+              'https://www.youtube.com/embed/s3XjSclthOU',
+              'Video Project 2',
+            )
+          ">
+        <div class="relative overflow-hidden aspect-video bg-slate-100">
+          <img src="/images/thumbling.webp" alt="Video Thumbnail" class="w-full h-full object-cover" />
+          <div
+            class="absolute inset-0 bg-slate-950/40 hover:bg-slate-950/60 transition-colors duration-300 flex items-center justify-center">
+            <div class="w-12 h-12 flex items-center justify-center rounded-full bg-white/90 text-indigo-600 shadow-2xl">
+              <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div
+        class="masonry-item youtube break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openVideoLightbox(
+              'https://www.youtube.com/embed/MgRvq2Eb0wk',
+              'Video Project 3',
+            )
+          ">
+        <div class="relative overflow-hidden aspect-video bg-slate-100">
+          <img src="/images/thumbling4.webp" alt="Video Thumbnail" class="w-full h-full object-cover" />
+          <div
+            class="absolute inset-0 bg-slate-950/40 hover:bg-slate-950/60 transition-colors duration-300 flex items-center justify-center">
+            <div class="w-12 h-12 flex items-center justify-center rounded-full bg-white/90 text-indigo-600 shadow-2xl">
+              <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div
+        class="masonry-item youtube break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openVideoLightbox(
+              'https://www.youtube.com/embed/MgRvq2Eb0wk',
+              'Video Project 4',
+            )
+          ">
+        <div class="relative overflow-hidden aspect-video bg-slate-100">
+          <img src="/images/thumbling3.webp" alt="Video Thumbnail" class="w-full h-full object-cover" />
+          <div
+            class="absolute inset-0 bg-slate-950/40 hover:bg-slate-950/60 transition-colors duration-300 flex items-center justify-center">
+            <div class="w-12 h-12 flex items-center justify-center rounded-full bg-white/90 text-indigo-600 shadow-2xl">
+              <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div
+        class="masonry-item youtube break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer mb-4"
+        onclick="
+            openVideoLightbox(
+              'https://www.youtube.com/embed/6rZnKepd2vg',
+              'Video Project 5',
+            )
+          ">
+        <div class="relative overflow-hidden aspect-video bg-slate-100">
+          <img src="/images/thumbling5.webp" alt="Video Thumbnail" class="w-full h-full object-cover" />
+          <div
+            class="absolute inset-0 bg-slate-950/40 hover:bg-slate-950/60 transition-colors duration-300 flex items-center justify-center">
+            <div class="w-12 h-12 flex items-center justify-center rounded-full bg-white/90 text-indigo-600 shadow-2xl">
+              <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 bg-white border-t border-slate-100">
+          <span
+            class="text-[10px] uppercase tracking-widest font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">YouTube
+            Guide</span>
+
+        </div>
+      </div>
+
+
+      <!---other section-->
+      <div
+        class="masonry-item uiux break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer"
+        onclick="
+            openLightbox(
+              '/images/otherD1.webp',
+              'E-Commerce Mobile App UI',
+            )
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/otherD1.webp" alt="UIUX 1" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div
+        class="masonry-item uiux break-inside-avoid relative block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-pointer"
+        onclick="
+            openLightbox(
+              '/images/poster17.webp',
+              'SaaS Landing Page Design',
+            )
+          ">
+        <div class="relative overflow-hidden bg-slate-100">
+          <img src="/images/poster17.webp" alt="UIUX 2" class="w-full h-auto object-cover" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span
+              class="px-4 py-2 bg-white/90 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl shadow-lg">View
+              Project</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <div id="lightbox-modal"
+    class="fixed inset-0 bg-slate-950/90 z-50 flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300 ease-in-out">
+    <button onclick="closeLightbox()"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/80 hover:text-white text-3xl focus:outline-none cursor-pointer p-2 z-50">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div
+      class="relative max-w-4xl w-full max-h-[85vh] flex flex-col items-center justify-center transform scale-95 transition-transform duration-300 ease-in-out">
+      <img id="lightbox-img" src="" alt="Project Preview"
+        class="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl hidden" />
+
+      <div id="lightbox-video-container"
+        class="w-full aspect-video max-w-3xl hidden rounded-xl overflow-hidden shadow-2xl">
+        <iframe id="lightbox-video" src="" class="w-full h-full border-0" allow="autoplay; encrypted-media"
+          allowfullscreen></iframe>
+      </div>
+
+      <p id="lightbox-caption"
+        class="text-white/90 font-medium text-sm sm:text-base mt-4 text-center px-4 tracking-wide bg-black/40 py-2 rounded-full backdrop-blur-md">
+      </p>
+    </div>
+  </div>
+
+
+
+  <footer class="bg-[#0A0F1D] text-white py-16 border-t border-stone-900">
+    <div
+      class="max-w-7xl mx-auto px-8 flex flex-col sm:flex-row justify-between items-center gap-6 text-xs text-stone-500 font-medium">
+      <p>&copy; 2026 Harsha Sen. High-Fidelity Portfolio Frame Blueprint.</p>
+      <div class="flex space-x-6 text-sm text-stone-400">
+        <a href="https://linkedin.com/in/harsha-sen-35b546262" target="_blank"
+          class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterMasonry(category, clickedButton) {
+      const items = document.querySelectorAll(".masonry-item");
+      const buttons = document.querySelectorAll(".filter-btn");
+
+      // 1. Navigation Button State Management
+      buttons.forEach((btn) => {
+        btn.classList.remove(
+          "bg-indigo-600",
+          "text-white",
+          "shadow-md",
+          "shadow-indigo-600/10",
+        );
+        btn.classList.add(
+          "text-slate-500",
+          "hover:text-indigo-600",
+          "hover:bg-slate-50",
+        );
+      });
+      clickedButton.classList.remove(
+        "text-slate-500",
+        "hover:text-indigo-600",
+        "hover:bg-slate-50",
+      );
+      clickedButton.classList.add(
+        "bg-indigo-600",
+        "text-white",
+        "shadow-md",
+        "shadow-indigo-600/10",
+      );
+
+      // 2. Optimized Pinterest Columns Filter Layout Logic
+      items.forEach((item) => {
+        if (category === "all" || item.classList.contains(category)) {
+          item.style.display = "block";
+          setTimeout(() => {
+            item.style.opacity = "1";
+            item.style.transform = "scale(1)";
+          }, 50);
+        } else {
+          item.style.opacity = "0";
+          item.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            if (item.style.opacity === "0") {
+              item.style.display = "none";
+            }
+          }, 400); // Column management stability buffer
+        }
+      });
+    }
+
+    // DOM Elements Catching
+    const modal = document.getElementById("lightbox-modal");
+    const imgFrame = document.getElementById("lightbox-img");
+    const videoContainer = document.getElementById(
+      "lightbox-video-container",
+    );
+    const videoFrame = document.getElementById("lightbox-video");
+    const caption = document.getElementById("lightbox-caption");
+
+    // Open Image Lightbox
+    function openLightbox(imgUrl, captionText) {
+      if (!modal || !imgFrame) return;
+
+      imgFrame.src = imgUrl;
+      imgFrame.classList.remove("hidden");
+      if (videoContainer) videoContainer.classList.add("hidden");
+      if (videoFrame) videoFrame.src = "";
+
+      if (caption) caption.innerText = captionText;
+      showModal();
+    }
+
+    // Open Video Lightbox
+    function openVideoLightbox(videoUrl, captionText) {
+      if (!modal || !videoFrame) return;
+
+      videoFrame.src =
+        videoUrl + (videoUrl.includes("?") ? "&" : "?") + "autoplay=1";
+      if (videoContainer) videoContainer.classList.remove("hidden");
+      if (imgFrame) {
+        imgFrame.classList.add("hidden");
+        imgFrame.src = "";
+      }
+
+      if (caption) caption.innerText = captionText;
+      showModal();
+    }
+
+    // Trigger Show Animation
+    function showModal() {
+      modal.classList.remove("opacity-0", "pointer-events-none");
+      modal.classList.add("opacity-100");
+
+      const innerContainer = modal.querySelector("div");
+      if (innerContainer) {
+        innerContainer.classList.remove("scale-95");
+        innerContainer.classList.add("scale-100");
+      }
+      document.body.style.overflow = "hidden";
+    }
+
+    // Smooth Box Close Engine
+    function closeLightbox() {
+      if (!modal) return;
+
+      modal.classList.remove("opacity-100");
+      modal.classList.add("opacity-0", "pointer-events-none");
+
+      const innerContainer = modal.querySelector("div");
+      if (innerContainer) {
+        innerContainer.classList.remove("scale-100");
+        innerContainer.classList.add("scale-95");
+      }
+
+      setTimeout(() => {
+        if (imgFrame) imgFrame.src = "";
+        if (videoFrame) videoFrame.src = "";
+      }, 300);
+
+      document.body.style.overflow = "";
+    }
+
+    // Esc Key Handling
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      menu.classList.toggle("hidden");
+    }
+  </script>
+</body>
+
+</html>
